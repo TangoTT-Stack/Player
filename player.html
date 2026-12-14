@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Player</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  #msg { color: #aaa; font: 16px Arial, sans-serif; text-align: center; padding-top: 20%; }
+</style>
+</head>
+<body>
+<div id="msg">No video selected</div>
+<script>
+  // Accepts ?v=VIDEOID or ?v=<a full YouTube link>
+  var raw = new URLSearchParams(location.search).get("v") || "";
+  var match = raw.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/) ||
+              raw.match(/^([A-Za-z0-9_-]{11})$/);
+  if (match) {
+    var frame = document.createElement("iframe");
+    frame.src = "https://www.youtube.com/embed/" + match[1] + "?autoplay=0&rel=0";
+    frame.allow = "encrypted-media; fullscreen; picture-in-picture";
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    document.getElementById("msg").remove();
+    document.body.appendChild(frame);
+  }
+</script>
+</body>
+</html>
